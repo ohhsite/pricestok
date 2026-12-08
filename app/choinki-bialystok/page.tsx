@@ -5,7 +5,7 @@ const guide = holiday.trees;
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Gdzie kupić choinkę w Białymstoku 2026? Punkty i dostawa",
-  description: "Żywe choinki w Białymstoku: punkt przy Galerii Biała, odbiór i dostawa. Sprawdź również lokalizacje sprzedaży w mieście i okolicach.",
+  description: "Żywe choinki w Białymstoku: Nova Polana przy Kopernika 58C i Galeria Biała przy Miłosza 2. Jodły i świerki, zakup na miejscu oraz dowóz do domu.",
   alternates: { canonical: "/" + guide.slug },
 };
 export default function Trees() {
@@ -21,6 +21,18 @@ export default function Trees() {
         <p><strong>Gdzie:</strong> ul. Czesława Miłosza 2, Białystok — przy Galerii Biała.</p>
         <p>Na stronie sprawdzisz dostępne wysokości, ceny, warunki dostawy i informacje o otwarciu punktu w sezonie.</p>
         <a className="button" href={href} target="_blank" rel="noopener noreferrer">Sprawdź choinki, ceny i dostawę ↗</a>
+      </div>
+    </section>
+    <section className="tree-feature">
+      <div className="tree-feature-photo"><img src="/brands/choinki-biala-photo.webp" alt="Przykładowa żywa choinka z oferty sklepu" loading="lazy" /><span>BIAŁYSTOK · NOVA POLANA · ZDJĘCIE POGLĄDOWE</span></div>
+      <div className="tree-feature-body">
+        <h2>Choinki z dowozem Nova Polana – ul. Kopernika 58C</h2>
+        <p>Szukasz żywej choinki w Białymstoku? W nowym punkcie Nova Polana możesz obejrzeć i wybrać jodły kaukaskie oraz świerki, zarówno cięte, jak i w donicach. Możesz również zamówić drzewko z dostawą do domu.</p>
+        <p><strong>Adres:</strong> ul. Mikołaja Kopernika 58C, Białystok.</p>
+        <p><strong>Godziny otwarcia:</strong> codziennie 10:00–19:00 w sezonie.</p>
+        <p><a className="text-link" href="/choinki-nova-polana-bialystok">Zobacz punkt Nova Polana, ofertę i mapę dojazdu →</a></p>
+        <p><a className="text-link" href="https://www.google.com/maps?cid=5319966273865419064" target="_blank" rel="noopener noreferrer">Wizytówka Nova Polana w Google Maps ↗</a></p>
+        <a className="button" href={href} target="_blank" rel="noopener noreferrer">Zobacz ceny i zamów choinkę z dowozem ↗</a>
       </div>
     </section>
     <section className="holiday-editorial-intro"><h2>Gdzie jeszcze szukać choinek w Białymstoku i okolicach?</h2>
