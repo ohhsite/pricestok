@@ -12,6 +12,7 @@ export default function Trees() {
   const shopUrl = process.env.CHRISTMAS_TREES_URL;
   const href = shopUrl && /^https:\/\//.test(shopUrl) ? shopUrl : "https://choinki.bialystok.pl/";
   return <HolidayPage guide={guide}>
+    <section className="holiday-editorial-intro"><h2>Nasze lokalne punkty sprzedaży choinek</h2><ul><li><a href="/choinki-nova-polana-bialystok">Choinki Nova Polana – Kopernika 58C</a>, codziennie 10:00–19:00.</li><li><a href="/choinki-galeria-biala-bialystok">Choinki przy Galerii Biała – Miłosza 2</a>.</li></ul></section>
     <section className="tree-feature">
       <div className="tree-feature-photo"><img src="/brands/choinki-biala-photo.webp" alt="Choinka świąteczna — oferta przy Galerii Biała" /><span>BIAŁYSTOK · GALERIA BIAŁA</span></div>
       <div className="tree-feature-body"><HolidayBrand slug="choinki-biala" name="Choinki Białystok" />
