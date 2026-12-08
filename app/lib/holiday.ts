@@ -15,6 +15,6 @@ export const holiday = {
     slug: "choinki-bialystok",
     label: "Choinki z odbiorem i dostawą",
     title: "Gdzie kupić choinkę w Białymstoku? Sezon 2026",
-    description: "Choinki przy Galerii Biała, odbiór i dostawa oraz lokalizacje sprzedaży w mieście i okolicach.",
+    description: "Choinki z dowozem Nova Polana przy Kopernika 58C i punkt przy Galerii Biała. Sprawdź ofertę, adresy i dojazd.",
   },
 };
