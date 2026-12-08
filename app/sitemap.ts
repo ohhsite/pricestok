@@ -26,6 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     : { data: [], error: null };
   const companies = await listCompanies().catch(() => []);
   return [
+    ...["/choinki-nova-polana-bialystok", "/choinki-galeria-biala-bialystok"].map(path => ({ url: base + path, lastModified: new Date("2026-12-08"), changeFrequency: "weekly" as const, priority: 0.8 })),
     { url: base + "/wymiana-opon-bialystok", changeFrequency: "weekly" as const, priority: 0.8 },
     { url: base + "/kategoria/motoryzacja", changeFrequency: "weekly" as const, priority: 0.8 },
     ...housingPages.map(page => ({ url: base + page.path, lastModified: new Date("2026-11-22T19:00:00+01:00"), changeFrequency: "weekly" as const, priority: 0.8 })),
