@@ -1,5 +1,6 @@
 import { HolidayPage } from "../components/Holiday";
-import HolidayBrand from "../components/HolidayBrand";
+import { MapPin, Clock, Navigation, ArrowUpRight, Truck } from "lucide-react";
+import styles from "./locations.module.css";
 import { holiday } from "../lib/holiday";
 const guide = holiday.trees;
 export const dynamic = "force-dynamic";
@@ -12,28 +13,16 @@ export default function Trees() {
   const shopUrl = process.env.CHRISTMAS_TREES_URL;
   const href = shopUrl && /^https:\/\//.test(shopUrl) ? shopUrl : "https://choinki.bialystok.pl/";
   return <HolidayPage guide={guide}>
-    <section className="holiday-editorial-intro"><h2>Nasze lokalne punkty sprzedaży choinek</h2><ul><li><a href="/choinki-nova-polana-bialystok">Choinki Nova Polana – Kopernika 58C</a>, codziennie 10:00–19:00.</li><li><a href="/choinki-galeria-biala-bialystok">Choinki przy Galerii Biała – Miłosza 2</a>.</li></ul></section>
-    <section className="tree-feature">
-      <div className="tree-feature-photo"><img src="/brands/choinki-biala-photo.webp" alt="Choinka świąteczna — oferta przy Galerii Biała" /><span>BIAŁYSTOK · GALERIA BIAŁA</span></div>
-      <div className="tree-feature-body"><HolidayBrand slug="choinki-biala" name="Choinki Białystok" />
-        <h2>Choinki przy Galerii Biała — wybierz na miejscu lub zamów z dowozem</h2>
-        <p>Jodły kaukaskie, świerki cięte i drzewka w donicach. Punkt przy Atrium / Galerii Biała pozwala połączyć wybór choinki z zakupami w mieście; opcję dostawy sprawdzisz w sklepie.</p>
-        <p><strong>Gdzie:</strong> ul. Czesława Miłosza 2, Białystok — przy Galerii Biała.</p>
-        <p>Na stronie sprawdzisz dostępne wysokości, ceny, warunki dostawy i informacje o otwarciu punktu w sezonie.</p>
-        <a className="button" href={href} target="_blank" rel="noopener noreferrer">Sprawdź choinki, ceny i dostawę ↗</a>
+    <section className={styles.locations} aria-labelledby="points-heading">
+      <figure className={styles.banner}><img src="/brands/choinki-biala-photo.webp" alt="Żywa choinka świąteczna – przykładowe drzewko z oferty" /><figcaption>Jodły kaukaskie i świerki · zdjęcie poglądowe</figcaption></figure>
+      <div className={styles.heading}><span className="eyebrow">ZAKUPY NA MIEJSCU</span><h2 id="points-heading">Wybierz punkt najbliżej siebie</h2><p>Dwa punkty w Białymstoku. Przyjedź i wybierz swoją choinkę osobiście.</p></div>
+      <div className={styles.grid}>
+        {[{name:"Choinki z dowozem – Galeria Biała",street:"ul. Czesława Miłosza 2",hours:"Pn–pt 9:00–21:00 · sob–nd 10:00–20:00",path:"/choinki-galeria-biala-bialystok",map:"https://maps.app.goo.gl/rVneutLxb1q6E7b8A",description:"Wybierz choinkę przy Galerii Biała, przy okazji zakupów."},{name:"Choinki z dowozem – Nova Polana",street:"ul. Mikołaja Kopernika 58C",hours:"Codziennie 10:00–19:00",path:"/choinki-nova-polana-bialystok",map:"https://www.google.com/maps?cid=5319966273865419064",description:"Odwiedź nowy punkt Nova Polana i wybierz drzewko na miejscu."}].map(point=><article className={styles.card} key={point.path}>
+          <div className={styles.pin}><MapPin size={24} aria-hidden="true"/></div><h3>{point.name}</h3><p className={styles.address}>{point.street}, Białystok</p><p className={styles.hours}><Clock size={17} aria-hidden="true"/>{point.hours}</p><p className={styles.desc}>{point.description}</p>
+          <div className={styles.actions}><a className={styles.primary} href={point.map} target="_blank" rel="noopener noreferrer"><Navigation size={17} aria-hidden="true"/> Zobacz w Google Maps</a><a className={styles.secondary} href={point.path}>Informacje o punkcie <ArrowUpRight size={17} aria-hidden="true"/></a></div>
+        </article>)}
       </div>
-    </section>
-    <section className="tree-feature">
-      <div className="tree-feature-photo"><img src="/brands/choinki-biala-photo.webp" alt="Przykładowa żywa choinka z oferty sklepu" loading="lazy" /><span>BIAŁYSTOK · NOVA POLANA · ZDJĘCIE POGLĄDOWE</span></div>
-      <div className="tree-feature-body">
-        <h2>Choinki z dowozem Nova Polana – ul. Kopernika 58C</h2>
-        <p>Szukasz żywej choinki w Białymstoku? W nowym punkcie Nova Polana możesz obejrzeć i wybrać jodły kaukaskie oraz świerki, zarówno cięte, jak i w donicach. Możesz również zamówić drzewko z dostawą do domu.</p>
-        <p><strong>Adres:</strong> ul. Mikołaja Kopernika 58C, Białystok.</p>
-        <p><strong>Godziny otwarcia:</strong> codziennie 10:00–19:00 w sezonie.</p>
-        <p><a className="text-link" href="/choinki-nova-polana-bialystok">Zobacz punkt Nova Polana, ofertę i mapę dojazdu →</a></p>
-        <p><a className="text-link" href="https://www.google.com/maps?cid=5319966273865419064" target="_blank" rel="noopener noreferrer">Wizytówka Nova Polana w Google Maps ↗</a></p>
-        <a className="button" href={href} target="_blank" rel="noopener noreferrer">Zobacz ceny i zamów choinkę z dowozem ↗</a>
-      </div>
+      <div className={styles.delivery}><Truck size={30} aria-hidden="true"/><div><h3>Wolisz choinkę z dowozem?</h3><p>Sprawdź gatunki, rozmiary i aktualne ceny online. Wybierz dostawę do domu.</p></div><a className={styles.primary} href={href}>Zobacz choinki i ceny <ArrowUpRight size={17} aria-hidden="true"/></a></div>
     </section>
     <section className="holiday-editorial-intro"><h2>Gdzie jeszcze szukać choinek w Białymstoku i okolicach?</h2>
       <p>Inne miejsca w mieście i okolicy. Przed wyjazdem sprawdź otwarcie punktu w sezonie 2026.</p>
